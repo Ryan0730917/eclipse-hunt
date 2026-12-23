@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0d1417">
+<title>月蝕狩獵</title>
+<meta name="claude:search" content="月蝕狩獵是一款原創的肉鴿割草打怪網頁遊戲：角色自動攻擊，玩家只需移動走位、撿經驗寶石，升級時從三張卡片中挑選新武器或強化。夜色森林配上血紅月亮的插畫風格，手機用虛擬搖桿、電腦用 WASD 操作。類似倖存者類（survivor-like）的 roguelite 動作遊戲。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <!-- 遊戲中 HUD -->
+  <header id="hud" hidden>
+    <div class="xp"><i id="xpFill"></i><b id="lvText">Lv 1</b></div>
+    <div class="row">
+      <div class="hp"><div class="bar"><i id="hpFill"></i></div><span id="hpText">100</span></div>
+      <div id="timer">00:00</div>
+      <div class="kills">擊殺 <b id="kills">0</b></div>
+      <button id="pauseBtn" class="icon" aria-label="暫停">
+        <svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      </button>
+    </div>
+    <div id="build"></div>
+  </header>
+
+  <div id="joystick"><div id="stick"></div></div>
+
+  <!-- 開始畫面 -->
+  <section id="menu" class="screen show">
+    <div class="panel title">
+      <p class="sub">一夜的狩獵，活得越久越強</p>
+      <h1>月蝕狩獵</h1>
+      <p class="how" id="howText">移動閃避，武器會自動攻擊。撿起寶石升級，挑選強化。</p>
+      <button class="btn primary" id="startBtn">開始狩獵</button>
+      <p class="best" id="bestText"></p>
+    </div>
+  </section>
+
+  <!-- 升級選擇 -->
+  <section id="levelup" class="screen">
+    <div class="panel wide">
+      <h2>升級！選擇一項強化</h2>
+      <div id="cards" class="cards"></div>
+    </div>
+  </section>
+
+  <!-- 暫停 -->
+  <section id="pause" class="screen">
+    <div class="panel">
+      <h2>暫停中</h2>
+      <div id="pauseBuild" class="build-list"></div>
+      <button class="btn primary" id="resumeBtn">繼續</button>
+      <button class="btn" id="quitBtn">放棄這局</button>
+    </div>
+  </section>
+
+  <!-- 結束 -->
+  <section id="over" class="screen">
+    <div class="panel">
+      <h2 id="overTitle">你倒下了</h2>
+      <dl class="stats">
+        <div><dt>存活時間</dt><dd id="sTime">0:00</dd></div>
+        <div><dt>等級</dt><dd id="sLv">1</dd></div>
+        <div><dt>擊殺</dt><dd id="sKills">0</dd></div>
+      </dl>
+      <p class="best" id="sBest"></p>
+      <button class="btn primary" id="retryBtn">再來一局</button>
+      <button class="btn" id="menuBtn">回到標題</button>
+    </div>
+  </section>
+</div>
+<script src="js/game.js"></script>
+</body>
+</html>
